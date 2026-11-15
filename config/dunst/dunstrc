@@ -1,0 +1,16 @@
+[global]
+width = 320
+origin = top-right
+offset = 15x45
+padding = 12
+horizontal_padding = 12
+frame_width = 2
+frame_color = #cba6f7
+font = JetBrainsMono Nerd Font 10
+corner_radius = 8
+
+[urgency_normal]
+background = #1e1e2e
+foreground = #cdd6f4
+frame_color = #cba6f7
+timeout = 7

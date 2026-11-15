@@ -1,0 +1,163 @@
+# ==============================================================================
+# БАЗОВЫЕ НАСТРОЙКИ
+# ==============================================================================
+set $mod Mod4
+font pango:JetBrainsMono Nerd Font 10
+floating_modifier $mod
+
+set $term kitty
+set $menu rofi -show drun
+
+# ==============================================================================
+# ВНЕШНИЙ ВИД И ОТСТУПЫ (GAPS)
+# ==============================================================================
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders smart
+
+gaps inner 10
+gaps outer 5
+
+# Цветовая схема (Catppuccin Mocha)
+set $rosewater #f5e0dc
+set $mauve     #cba6f7
+set $red       #f38ba8
+set $peach     #fab387
+set $text      #cdd6f4
+set $overlay0  #6c7086
+set $surface1  #45475a
+set $surface0  #313244
+set $base      #1e1e2e
+
+# Раскраска рамок окон
+client.focused          $mauve    $base   $text  $rosewater $mauve
+client.focused_inactive $surface1 $base   $text  $rosewater $surface1
+client.unfocused        $surface0 $base   $text  $rosewater $surface0
+client.urgent           $peach    $base   $peach $overlay0  $peach
+client.placeholder      $overlay0 $base   $text  $overlay0  $overlay0
+client.background       $base
+
+# Правила для плавающих окон (настройки, калькуляторы, архиваторы)
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [class="Lxappearance"] floating enable
+for_window [class="Pavucontrol"] floating enable
+
+# ==============================================================================
+# ГОРЯЧИЕ КЛАВИШИ
+# ==============================================================================
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+bindsym $mod+q kill
+bindsym Print exec flameshot gui
+bindsym $mod+Shift+s exec flameshot gui
+
+# Перезагрузка и выход
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Выйти из i3?' -B 'Да' 'i3-msg exit'"
+
+# Громкость и яркость
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
+
+# Фокус и перемещение
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Разделение и режимы
+bindsym $mod+b split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Рабочие столы
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Изменение размеров
+mode "resize" {
+        bindsym h resize shrink width 10 px or 10 ppt
+        bindsym j resize grow height 10 px or 10 ppt
+        bindsym k resize shrink height 10 px or 10 ppt
+        bindsym l resize grow width 10 px or 10 ppt
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# ==============================================================================
+# АВТОЗАПУСК
+# ==============================================================================
+exec_always --no-startup-id setxkbmap -layout us,ru -option grp:alt_shift_toggle
+exec_always --no-startup-id feh --bg-fill ~/Downloads/images.jpg
+exec_always --no-startup-id picom --config ~/.config/picom/picom.conf -b
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+exec --no-startup-id dunst
+exec --no-startup-id gentoo-pipewire-launcher
+bindsym $mod+x exec --no-startup-id bash /home/goga/.config/i3/lock.sh
+exec --no-startup-id sh -c "sleep 0.5 && ~/.config/i3/lock.sh"
+exec --no-startup-id gentoo-pipewire-launcher
+bindsym $mod+Escape exec --no-startup-id ~/.config/rofi/powermenu.sh
+
+for_window [title="cava_widget"] floating enable, resize set 500 180, move position 1400 880, border pixel 1
+bindsym $mod+m exec --no-startup-id kitty --title cava_widget -e cava
+
+bindsym $mod+Shift+m exec --no-startup-id sh -c "pgrep -x mpv && killall mpv || mpv --no-video --shuffle --loop-playlist=inf ~/Music/*"
