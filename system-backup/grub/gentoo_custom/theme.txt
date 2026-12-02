@@ -1,0 +1,34 @@
+title-text: ""
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "#0b0b12"
+terminal-font: "Inconsolata Bold 16"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
++ boot_menu {
+  left = 5%
+  top = 65%
+  width = 55%
+  height = 28%
+  item_font = "Inconsolata Bold 16"
+  item_color = "#c0caf5"
+  selected_item_color = "#bb9af7"
+  item_height = 28
+  item_padding = 6
+  item_spacing = 6
+}
+
++ label {
+  top = 94%
+  left = 5%
+  width = 90%
+  align = "left"
+  id = "__timeout__"
+  text = "Booting in %d seconds..."
+  color = "#7aa2f7"
+  font = "Inconsolata Bold 16"
+}

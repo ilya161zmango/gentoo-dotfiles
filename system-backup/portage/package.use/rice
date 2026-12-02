@@ -1,0 +1,8 @@
+# Панель статуса (включаем поддержку i3 и звука)
+x11-misc/polybar i3wm pulseaudio network
+
+# Композитор (включаем OpenGL для плавности и размытия)
+x11-misc/picom opengl
+
+# Шрифты (если используешь пакет nerd-fonts, можно выбрать конкретный шрифт, например jetbrains-mono)
+media-fonts/nerd-fonts jetbrains-mono

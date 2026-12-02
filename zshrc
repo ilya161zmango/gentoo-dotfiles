@@ -52,3 +52,5 @@ if [ -f /usr/share/zsh/site-functions/zsh-syntax-highlighting.zsh ]; then
     source /usr/share/zsh/site-functions/zsh-syntax-highlighting.zsh
 fi
 alias music='mpv --no-video --shuffle ~/Music/*'
+export PATH="$HOME/.local/bin:$PATH"
+alias aafire='DISPLAY="" aafire'
